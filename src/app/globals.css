@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #06130f;
+  --color-deep: #0a1f19;
+  --color-panel: #0d2620;
+  --color-line: #1f3d33;
+  --color-lime: #a6f22e;
+  --color-lime-dim: #6f9e22;
+  --color-mint: #2ee6b5;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-pixel: var(--font-pixel);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0a0b0a;
+  /* full-page LED dot grid (static base layer; sections add animated dots on top) */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.2px, transparent 1.6px);
+  background-size: 14px 28px;
+  background-attachment: fixed;
+  color: #f2f2f0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* The one card style used everywhere */
+.card {
+  position: relative;
+  border-radius: 24px;
+  background: rgba(20, 22, 21, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.3s;
+}
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.rainbow-text {
+  background: linear-gradient(90deg, #ffb02e, #3ddc84, #22b8f0, #7b5cff, #ff4fb8, #ff8a3d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft rainbow underglow usable on any pill / card (.glow parent must be relative) */
+.glow::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -6px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+  filter: blur(9px);
+  opacity: 0.85;
+  transition: all 0.3s;
+  z-index: 0;
+}
+.glow:hover::before {
+  opacity: 1;
+  filter: blur(12px);
+  bottom: -9px;
+}
+
+/* Diagonal light streaks like the poster */
+.streaks {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(46, 230, 181, 0.18), transparent 55%),
+    radial-gradient(ellipse at 80% 60%, rgba(166, 242, 46, 0.08), transparent 50%),
+    repeating-linear-gradient(-28deg, transparent 0 60px, rgba(166, 242, 46, 0.035) 60px 62px),
+    linear-gradient(180deg, #0b2a22 0%, #06130f 100%);
+}
+
+/* Pixel dot grid */
+.pixel-grid {
+  background-image: radial-gradient(rgba(166, 242, 46, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Angled “cut corner” shapes */
+.cut {
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+}
+.cut-sm {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Dot hero: rainbow underglow behind the CTA pill */
+.dot-hero .cta::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -6px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+  filter: blur(9px);
+  opacity: 0.85;
+  transition: all 0.3s;
+}
+.dot-hero .cta:hover::before {
+  opacity: 1;
+  filter: blur(12px);
+  bottom: -9px;
+}
+.dot-hero .cta:hover a {
+  transform: translateY(-1px);
+}
+.font-inter {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.bob { animation: bob 3s steps(6) infinite; }
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.blink { animation: blink 1s steps(1) infinite; }
+
+@keyframes wave {
+  0%, 100% { transform: skewY(0deg); }
+  50% { transform: skewY(-6deg); }
+}
+.wave { transform-origin: left center; animation: wave 1.2s steps(3) infinite; }

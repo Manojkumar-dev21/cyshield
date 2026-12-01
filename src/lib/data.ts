@@ -1,0 +1,92 @@
+// All editable symposium content lives here.
+
+export const symposium = {
+  name: "CYSHIELD",
+  kind: "A Technical Symposium",
+  department: "Department of Computer Science with Cybersecurity",
+  college: "Hindusthan College of Arts & Science",
+  collegeShort: "HICAS",
+  collegeLines: [
+    "An Autonomous Institution",
+    "Affiliated to Bharathiar University",
+    "Accredited by NAAC | An ISO Certified Institution",
+  ],
+  date: "TBA",
+  time: "TBA",
+  venue: "TBA",
+  address: "Hindusthan Gardens, Behind Nava India, Avinashi Road, Coimbatore – 641028",
+  tagline: "Think Smart. Stay Secure.",
+  email: "cyshield@example.com", // TODO: real contact
+  phone: "+91 00000 00000", // TODO: real contact
+};
+
+// Images generated in Gemini (see GEMINI_IMAGE_PROMPTS.md).
+// Save the PNG into /public/images/ and set the path here, e.g. "/images/mascot.png".
+// While a value is null, the built-in pixel art is shown instead.
+export const images: { mascot: string | null; ctf: string | null; prompting: string | null; hicasLogo: string | null; cyshieldLogo: string | null } = {
+  mascot: "/images/mascot.png",
+  ctf: "/images/ctf.png",
+  prompting: "/images/prompting.png",
+  hicasLogo: null,
+  cyshieldLogo: null,
+};
+
+export type EventInfo = {
+  id: "ctf" | "prompting";
+  title: string;
+  subtitle: string;
+  pitch: string;
+  team: string;
+  duration: string;
+  rules: string[];
+};
+
+export const events: EventInfo[] = [
+  {
+    id: "ctf",
+    title: "CTF",
+    subtitle: "Capture The Flag",
+    pitch:
+      "Break into puzzles across web, cryptography, forensics, OSINT and reverse engineering. Every solved challenge gives you a flag. The team with the most points takes the win.",
+    team: "Team of 2 – 3",
+    duration: "2 hours",
+    rules: [
+      "Teams of 2 to 3 members. A participant can be in only one team.",
+      "Flags follow the format CYSHIELD{...} and must be submitted on the event platform.",
+      "Points are based on challenge difficulty. Ties are broken by the earliest final submission.",
+      "Attacking the scoring platform, the network or other teams leads to immediate disqualification.",
+      "Sharing flags or hints between teams is not allowed.",
+      "Internet access is allowed for research; AI tools are allowed unless a challenge says otherwise.",
+      "Bring your own laptop with a working browser. Kali Linux or similar tools are recommended.",
+      "The judges' decision is final.",
+    ],
+  },
+  {
+    id: "prompting",
+    title: "PROMPTING",
+    subtitle: "Craft prompts. Solve challenges.",
+    pitch:
+      "Talk your way to the answer. Write prompts that make AI models produce exact outputs, generate target images and bypass guarded bots in a series of timed rounds.",
+    team: "Individual or team of 2",
+    duration: "1.5 hours",
+    rules: [
+      "Participate individually or in a team of 2.",
+      "Only the AI tools provided or approved by the organisers may be used.",
+      "Each round has a fixed time limit. Late submissions are not scored.",
+      "Prompts must be written by the participants; pre-written prompt libraries are not allowed.",
+      "Scoring considers accuracy of output, number of attempts and prompt efficiency.",
+      "Offensive, harmful or inappropriate prompts lead to disqualification.",
+      "Bring your own laptop with a working browser.",
+      "The judges' decision is final.",
+    ],
+  },
+];
+
+export const generalRules = [
+  "Open to all UG and PG students. A valid college ID card is mandatory.",
+  "Participants must report at the venue 30 minutes before the event starts.",
+  "A participant may register for both events if timings permit.",
+  "On-spot registration is subject to availability.",
+  "Certificates will be given to all participants; winners receive prizes.",
+  "Organisers reserve the right to change rules or schedule if required.",
+];

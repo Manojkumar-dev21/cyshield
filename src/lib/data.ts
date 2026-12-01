@@ -67,10 +67,10 @@ export const events: EventInfo[] = [
     subtitle: "Craft prompts. Solve challenges.",
     pitch:
       "Talk your way to the answer. Write prompts that make AI models produce exact outputs, generate target images and bypass guarded bots in a series of timed rounds.",
-    team: "Individual or team of 2",
+    team: "Team of 2",
     duration: "1.5 hours",
     rules: [
-      "Participate individually or in a team of 2.",
+      "Teams of exactly 2 members. Solo registrations are not accepted.",
       "Only the AI tools provided or approved by the organisers may be used.",
       "Each round has a fixed time limit. Late submissions are not scored.",
       "Prompts must be written by the participants; pre-written prompt libraries are not allowed.",

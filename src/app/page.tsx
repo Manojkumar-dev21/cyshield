@@ -53,7 +53,7 @@ export default function Home() {
         <Marquee items={["Capture The Flag", "Prompting", "Think Smart", "Stay Secure", "Two Events", "One Arena"]} />
 
         {/* ABOUT */}
-        <section id="about" className="relative overflow-hidden py-28">
+        <section id="about" className="relative overflow-hidden py-20 md:py-28">
           <Shapes items={[
             { shape: "shield", size: 150, pos: "left-[3%] top-20" },
             { shape: "globe", size: 140, pos: "right-[3%] top-36" },
@@ -61,9 +61,9 @@ export default function Home() {
           <div className={WRAP}>
             <Heading kicker="About the symposium" grey="Player one, ready?" ink="What is CYSHIELD." />
 
-            <div className="mt-16 grid items-stretch gap-6 md:grid-cols-[1.4fr_1fr]">
+            <div className="mt-12 grid md:mt-16 items-stretch gap-6 md:grid-cols-[1.4fr_1fr]">
               <Reveal>
-                <div className="card h-full space-y-4 p-8 text-[clamp(15px,1.1vw,17px)] leading-[1.65] text-[#c9c9c9] sm:p-10">
+                <div className="card h-full space-y-4 p-6 sm:p-10 text-[clamp(15px,1.1vw,17px)] leading-[1.65] text-[#c9c9c9] sm:p-10">
                   <p>
                     <span className="font-medium text-white">CYSHIELD</span> is a technical symposium organised by the{" "}
                     <span className="font-medium text-white">{symposium.department}</span>, {symposium.college}, Coimbatore.
@@ -103,7 +103,7 @@ export default function Home() {
                 ["Venue", symposium.venue],
               ].map(([k, v], i) => (
                 <StaggerItem key={k}>
-                  <div className="card flex items-center gap-4 px-6 py-5">
+                  <div className="card flex items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6 sm:py-5">
                     <Dot c={RB[i * 2]} />
                     <span className="text-[14px] text-[#a3a3a3]">{k}</span>
                     <span className="ml-auto text-xl font-medium tracking-[-0.02em] text-white">{v}</span>
@@ -115,7 +115,7 @@ export default function Home() {
         </section>
 
         {/* EVENTS */}
-        <section id="events" className="relative overflow-hidden py-28">
+        <section id="events" className="relative overflow-hidden py-20 md:py-28">
           <Shapes items={[
             { shape: "flag", size: 130, pos: "left-[4%] top-16" },
             { shape: "terminal", size: 140, pos: "right-[4%] top-14" },
@@ -123,7 +123,7 @@ export default function Home() {
           ]} />
           <div className={WRAP}>
             <Heading kicker="Select your game" grey="Two events." ink="One arena." />
-            <div className="mt-16 grid gap-6 md:grid-cols-2">
+            <div className="mt-12 grid md:mt-16 gap-6 md:grid-cols-2">
               {events.map((ev, i) => {
                 const art = ev.id === "ctf" ? images.ctf : images.prompting;
                 const color = ev.id === "ctf" ? RB[1] : RB[3];
@@ -166,7 +166,7 @@ export default function Home() {
         </section>
 
         {/* RULES */}
-        <section id="rules" className="relative overflow-hidden py-28">
+        <section id="rules" className="relative overflow-hidden py-20 md:py-28">
           <Shapes items={[
             { shape: "lock", size: 130, pos: "left-[3%] top-16" },
             { shape: "hex", size: 120, pos: "right-[4%] top-24" },
@@ -174,10 +174,10 @@ export default function Home() {
           <div className={WRAP}>
             <Heading kicker="Read before you play" grey="Rules &" ink="Regulations." />
 
-            <div className="mt-16 grid gap-6 lg:grid-cols-2">
+            <div className="mt-12 grid md:mt-16 gap-6 lg:grid-cols-2">
               {events.map((ev, i) => (
                 <Reveal key={ev.id} delay={i * 0.12} className="h-full">
-                  <div className="card h-full p-8">
+                  <div className="card h-full p-6 sm:p-8">
                     <div className="flex items-center gap-3 border-b border-white/10 pb-5">
                       <Dot c={ev.id === "ctf" ? RB[1] : RB[3]} />
                       <ScrambleText
@@ -200,7 +200,7 @@ export default function Home() {
             </div>
 
             <Reveal className="mt-6">
-              <div className="card p-8">
+              <div className="card p-6 sm:p-8">
                 <h3 className="border-b border-white/10 pb-5 text-2xl font-medium tracking-[-0.03em] text-white">
                   <span className="text-[#7f7f7f]">For everyone —</span> General rules.
                 </h3>
@@ -218,7 +218,7 @@ export default function Home() {
         </section>
 
         {/* REGISTER */}
-        <section id="register" className="relative overflow-hidden py-28">
+        <section id="register" className="relative overflow-hidden py-20 md:py-28">
           <Shapes items={[
             { shape: "cube", size: 170, pos: "left-[6%] top-1/3" },
             { shape: "shield", size: 150, pos: "right-[6%] top-1/4" },
@@ -240,7 +240,7 @@ export default function Home() {
       </main>
 
       {/* FOOTER */}
-      <footer id="contact" className="relative overflow-hidden border-t border-white/10 pt-20">
+      <footer id="contact" className="relative overflow-hidden border-t border-white/10 pt-16 md:pt-20">
         <div className={WRAP}>
           <Stagger className="grid gap-6 sm:grid-cols-3">
             <StaggerItem className="card p-7">

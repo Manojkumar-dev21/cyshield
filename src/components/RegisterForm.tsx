@@ -13,13 +13,12 @@ const collapse = {
 };
 
 const input =
-  "w-full rounded-xl bg-white/[0.05] px-4 py-3 text-[14.5px] text-white outline-none ring-1 ring-white/10 transition placeholder:text-white/35 focus:bg-white/[0.08] focus:ring-2 focus:ring-white/60 [&>option]:bg-[#141615]";
-const label = "text-[12.5px] font-medium text-[#c4c4c4]";
+  "block w-full min-w-0 rounded-xl bg-white/[0.05] px-4 py-3 text-[16px] sm:text-[14.5px] text-white outline-none ring-1 ring-white/10 transition placeholder:text-white/35 focus:bg-white/[0.08] focus:ring-2 focus:ring-white/60 [&>option]:bg-[#141615]";
+const label = "block text-[13px] font-medium text-[#c4c4c4]";
 const RB = ["#3ddc84", "#7b5cff", "#ff4fb8"];
 
 const OPTIONS = [
-  ["CTF", "Capture The Flag", "Team of 2â€“3"],
-  ["Prompting-Solo", "Prompting", "Solo"],
+  ["CTF", "Capture The Flag", "Team of 2–3"],
   ["Prompting-Duo", "Prompting", "Team of 2"],
 ] as const;
 
@@ -49,7 +48,7 @@ export default function RegisterForm() {
     }
   }
 
-  const isTeam = event !== "Prompting-Solo";
+  const isTeam = true; // all events are team events
 
   return (
     <AnimatePresence mode="wait">
@@ -60,7 +59,7 @@ export default function RegisterForm() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ type: "spring", stiffness: 160, damping: 18 }}
-          className="card px-6 py-14 text-center"
+          className="card px-5 py-12 text-center sm:px-6 sm:py-14"
         >
           <div className="flex justify-center gap-1.5">
             {["#ffb02e", "#3ddc84", "#22b8f0", "#7b5cff", "#ff4fb8"].map((c, i) => (
@@ -75,7 +74,7 @@ export default function RegisterForm() {
             ))}
           </div>
           <p className="mt-6 text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#9a9a9a]">You&apos;re in</p>
-          <p className="mt-2 text-[clamp(28px,3vw,40px)] font-medium tracking-[-0.035em] text-white">
+          <p className="mt-2 break-words text-[clamp(26px,3vw,40px)] font-medium tracking-[-0.035em] text-white">
             <span className="text-[#9a9a9a]">Player ID</span> {status.message}
           </p>
           <p className="mx-auto mt-3 max-w-[340px] text-[15px] text-[#b5b5b5]">Save this ID and bring your college ID card on the event day.</p>
@@ -88,11 +87,11 @@ export default function RegisterForm() {
           key="form"
           exit={{ opacity: 0, y: -10 }}
           onSubmit={onSubmit}
-          className="card grid gap-5 p-6 sm:grid-cols-2 sm:p-9"
+          className="card grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 sm:gap-5 sm:p-9"
         >
           <fieldset className="sm:col-span-2">
             <legend className={`${label} mb-3`}>Choose your game *</legend>
-            <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2.5">
               {OPTIONS.map(([value, title, sub], i) => {
                 const active = event === value;
                 return (
@@ -101,11 +100,11 @@ export default function RegisterForm() {
                     className={`relative cursor-pointer rounded-2xl px-4 py-3.5 transition ${active ? "bg-white text-[#0a0b0a]" : "bg-white/[0.04] text-white ring-1 ring-white/10 hover:ring-white/30"}`}
                   >
                     <input type="radio" name="event" value={value} checked={active} onChange={() => setEvent(value)} className="sr-only" />
-                    <span className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.01em]">
+                    <span className="flex items-center gap-2 text-[14px] font-medium leading-tight tracking-[-0.01em] sm:text-[15px]">
                       <span className="h-2 w-2 rounded-full" style={{ background: RB[i] }} />
                       {title}
                     </span>
-                    <span className={`text-[12.5px] ${active ? "text-black/55" : "text-[#a3a3a3]"}`}>{sub}</span>
+                    <span className={`mt-1 block text-[12.5px] ${active ? "text-black/55" : "text-[#a3a3a3]"}`}>{sub}</span>
                   </label>
                 );
               })}
@@ -154,7 +153,7 @@ export default function RegisterForm() {
           <AnimatePresence initial={false}>
             {isTeam && (
               <motion.label key="members" {...collapse} className="block space-y-2 overflow-hidden sm:col-span-2">
-                <span className={label}>Teammate names {event === "CTF" ? "(1â€“2, comma separated) *" : "*"}</span>
+                <span className={label}>Teammate names {event === "CTF" ? "(1–2, comma separated) *" : "*"}</span>
                 <input name="members" required className={input} placeholder={event === "CTF" ? "Member 2, Member 3" : "Member 2"} />
               </motion.label>
             )}
@@ -166,13 +165,13 @@ export default function RegisterForm() {
           </label>
 
           <div className="pt-2 text-center sm:col-span-2">
-            <span className="glow relative inline-block">
+            <span className="glow relative block sm:inline-block">
               <button
                 type="submit"
                 disabled={status.type === "loading"}
-                className="relative z-[1] rounded-full bg-white px-8 py-3.5 text-[14px] font-medium text-[#0a0b0a] transition-transform duration-300 hover:-translate-y-px disabled:opacity-60"
+                className="relative z-[1] w-full rounded-full bg-white px-8 py-3.5 text-[15px] font-medium text-[#0a0b0a] sm:w-auto sm:text-[14px] transition-transform duration-300 hover:-translate-y-px disabled:opacity-60"
               >
-                {status.type === "loading" ? "Registeringâ€¦" : "Join the arena"}
+                {status.type === "loading" ? "Registering…" : "Join the arena"}
               </button>
             </span>
             <AnimatePresence>

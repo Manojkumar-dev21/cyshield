@@ -5,7 +5,6 @@ const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0
 
 const EVENTS: Record<string, string> = {
   CTF: "CTF",
-  "Prompting-Solo": "Prompting (Solo)",
   "Prompting-Duo": "Prompting (Team of 2)",
 };
 
@@ -23,7 +22,7 @@ export async function POST(request: Request) {
   }
 
   const eventKey = str(body.event);
-  const isTeam = eventKey !== "Prompting-Solo";
+  const isTeam = true; // every event is a team event
   const data = {
     event: EVENTS[eventKey] ?? "",
     teamName: isTeam ? str(body.teamName) : "",
@@ -48,7 +47,7 @@ export async function POST(request: Request) {
     const res = await fetch(scriptUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...data, secret: process.env.GOOGLE_SCRIPT_SECRET ?? "" }),
+      body: JSON.stringify(data),
       redirect: "follow",
     });
     const result = await res.json();

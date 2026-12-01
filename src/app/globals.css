@@ -22,7 +22,6 @@ body {
   /* full-page LED dot grid (static base layer; sections add animated dots on top) */
   background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.2px, transparent 1.6px);
   background-size: 14px 28px;
-  background-attachment: fixed;
   color: #f2f2f0;
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -32,10 +31,9 @@ body {
 .card {
   position: relative;
   border-radius: 24px;
-  background: rgba(20, 22, 21, 0.78);
+  /* solid-ish fill instead of backdrop blur: same look, far cheaper to paint */
+  background: rgba(18, 20, 19, 0.92);
   box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 /* Rainbow border line (masked so only the 1.5px edge shows) */
 .card::before {

@@ -48,8 +48,8 @@ export function Reveal({
 
 const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
 const item: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
 };
 
 /** Children wrapped in <StaggerItem> animate in one after another. */

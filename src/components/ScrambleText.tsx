@@ -33,9 +33,11 @@ export default function ScrambleText({
   useEffect(() => {
     if (!inView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setOut([...text].map((ch) => ({ ch, done: true })));
-      setStarted(true);
-      return;
+      const id = requestAnimationFrame(() => {
+        setOut([...text].map((ch) => ({ ch, done: true })));
+        setStarted(true);
+      });
+      return () => cancelAnimationFrame(id);
     }
     let raf = 0;
     let last = 0;

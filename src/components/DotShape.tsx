@@ -112,8 +112,12 @@ export default function DotShape({
     };
 
     const t0 = performance.now();
+    let last = 0;
     const loop = (now: number) => {
-      if (visible) render(((now - t0) / 1000) + offset * 10);
+      if (visible && now - last >= 40) {
+        last = now;
+        render(((now - t0) / 1000) + offset * 10);
+      }
       raf = requestAnimationFrame(loop);
     };
     const io = new IntersectionObserver(([e]) => {

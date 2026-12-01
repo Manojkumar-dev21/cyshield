@@ -47,8 +47,13 @@ function loadTile(src: string): Promise<HTMLCanvasElement> {
       ctx.drawImage(img, 0, 0, w, h);
       resolve(c);
     };
-    img.onerror = reject;
-    img.src = src;
+    // Fall back to the original file if the optimiser is unavailable.
+    img.onerror = () => {
+      if (img.src.includes("/_next/image")) img.src = src;
+      else reject(new Error(`Could not load ${src}`));
+    };
+    // Small optimised copy (the canvas only samples ~420px wide), not the full multi-MB PNG.
+    img.src = `/_next/image?url=${encodeURIComponent(src)}&w=640&q=75`;
   });
 }
 
@@ -83,7 +88,7 @@ export default function DotHero() {
       DPR = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = W * DPR;
       canvas.height = H * DPR;
-      step = Math.max(5, W / 205);
+      step = Math.max(6, W / 175);
       rowStep = step * 2.05;
       cols = Math.ceil(W / step);
       rows = Math.ceil(H / rowStep);
@@ -184,13 +189,35 @@ export default function DotHero() {
           if (!level) continue;
 
           const sat = max === 0 ? 0 : (max - min) / max;
-          ctx.fillStyle = sat > 0.35 ? `rgb(${r},${g},${b})` : rainbow[i];
+          // Quantise colours so dots can be batched into a few fills per frame.
+          const color = sat > 0.35 ? quant(r, g, b) : rainbow[i];
           const rad = level === 1 ? R * 0.38 : R * LEVELS[level];
-          ctx.beginPath();
-          ctx.arc((i + 0.5) * step, (j + 0.5) * rowStep, rad, 0, Math.PI * 2);
-          ctx.fill();
+          let list = buckets.get(color);
+          if (!list) buckets.set(color, (list = []));
+          list.push((i + 0.5) * step, (j + 0.5) * rowStep, rad);
         }
       }
+
+      // One path + one fill per colour instead of one per dot.
+      for (const [color, list] of buckets) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let n = 0; n < list.length; n += 3) {
+          ctx.moveTo(list[n] + list[n + 2], list[n + 1]);
+          ctx.arc(list[n], list[n + 1], list[n + 2], 0, Math.PI * 2);
+        }
+        ctx.fill();
+        list.length = 0;
+      }
+    }
+
+    const buckets = new Map<string, number[]>();
+    const quantCache = new Map<number, string>();
+    function quant(r: number, g: number, b: number) {
+      const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+      let s = quantCache.get(key);
+      if (!s) quantCache.set(key, (s = `rgb(${(r >> 4) * 17},${(g >> 4) * 17},${(b >> 4) * 17})`));
+      return s;
     }
 
     Promise.all([...srcA, ...srcB].map((s) => loadTile(s!))).then((t) => {
@@ -198,18 +225,28 @@ export default function DotHero() {
       tiles = t;
       resize();
       const t0 = performance.now();
+      let last = 0;
       const loop = (now: number) => {
-        render(reduce ? 1 : (now - t0) / 1000);
-        if (!reduce) raf = requestAnimationFrame(loop);
+        // ~30 fps is plenty for this slow motion, and only while the hero is on screen.
+        if (visible && now - last >= 33) {
+          last = now;
+          render((now - t0) / 1000);
+        }
+        raf = requestAnimationFrame(loop);
       };
-      raf = requestAnimationFrame(loop);
+      if (reduce) render(1);
+      else raf = requestAnimationFrame(loop);
     });
 
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    io.observe(canvas);
     const ro = new ResizeObserver(() => tiles.length && resize());
     ro.observe(canvas);
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      io.disconnect();
       ro.disconnect();
     };
   }, []);

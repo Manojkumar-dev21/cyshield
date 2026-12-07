@@ -1,6 +1,9 @@
 // Forwards registrations to a Google Sheet through a Google Apps Script web app.
 // Setup steps: see GOOGLE_SHEETS_SETUP.md. Put the web app URL in .env.local as GOOGLE_SCRIPT_URL.
 
+const DEFAULT_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzBOoEGfAfLFw9o1P6ES78SaTyGXz7kl1fcI5rS2Eeop137bUDbbXb3gwsXFROT2_qM/exec";
+
 const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 const EVENTS: Record<string, string> = {
@@ -9,7 +12,8 @@ const EVENTS: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
-  const rawUrl = process.env.GOOGLE_SCRIPT_URL ?? process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL ?? "";
+  const rawUrl =
+    process.env.GOOGLE_SCRIPT_URL || process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL || DEFAULT_SCRIPT_URL;
   const scriptUrl = rawUrl.trim().replace(/^["']|["']$/g, "");
   if (!scriptUrl) {
     return Response.json(

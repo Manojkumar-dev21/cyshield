@@ -20,6 +20,17 @@ export const symposium = {
   phone: "+91 00000 00000", // TODO: real contact
 };
 
+export const aboutContent = {
+  paragraphs: [
+    "Our Bachelor of Science in Cyber Security equips you with the essential skills to safeguard businesses and organizations against cyber threats in today’s data-centric landscape. You'll develop a security-oriented mindset, learn to assess system vulnerabilities, apply security measures effectively, and solve computing challenges.",
+    "Moreover, you'll enhance your communication skills to collaborate with peers and clients. Our program also provides a comprehensive understanding of legal and ethical principles crucial for making sound decisions in computing. The course in our curriculum is designed to help students achieve specific learning objectives to acquire the up-to-date technical knowledge and develop the skills needed for a successful start to careers in the computing industry.",
+  ],
+  vision:
+    "To empower future cybersecurity professionals with a security-first mindset, ethical grounding, and technical mastery to defend an evolving digital world.",
+  mission:
+    "To deliver up-to-date computing and security education that trains students to assess vulnerabilities, apply effective defenses, collaborate with integrity, and launch impactful careers in the computing industry.",
+};
+
 // Images generated in Gemini (see GEMINI_IMAGE_PROMPTS.md).
 // Save the PNG into /public/images/ and set the path here, e.g. "/images/mascot.png".
 // While a value is null, the built-in pixel art is shown instead.
@@ -27,8 +38,8 @@ export const images: { mascot: string | null; ctf: string | null; prompting: str
   mascot: "/images/mascot.png",
   ctf: "/images/ctf.png",
   prompting: "/images/prompting.png",
-  hicasLogo: null,
-  cyshieldLogo: null,
+  hicasLogo: "/images/hicas-logo.png",
+  cyshieldLogo: "/images/cyshield-logo.png",
 };
 
 export type EventInfo = {

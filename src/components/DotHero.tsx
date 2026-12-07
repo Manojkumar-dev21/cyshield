@@ -259,22 +259,15 @@ export default function DotHero() {
 
       {/* Copy */}
       <div className="relative z-[3] mt-[clamp(110px,17vh,170px)] w-[min(92vw,780px)] text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-5 text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#a3a3a3]"
-        >
-          {symposium.department} · {symposium.collegeShort}
-        </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1 }}
-          className="text-[clamp(38px,3.9vw,70px)] font-medium leading-[1.04] tracking-[-0.035em]"
+          className="text-[clamp(38px,3.9vw,70px)] font-medium leading-[1.06] tracking-[-0.035em]"
         >
           <ScrambleText text={`${symposium.kind}.`} delay={200} duration={1000} className="block text-[#8a8a8a]" />
-          <span className="rainbow-text">CYSHIELD</span> — <ScrambleText text="Think. Test. Conquer." delay={600} duration={1100} />
+          <span className="rainbow-text block">CYSHIELD</span>
+          <ScrambleText text="Think, Test, Conquer" delay={600} duration={1100} className="block" />
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}

@@ -2,12 +2,15 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import DotHero from "@/components/DotHero";
 import DotShape, { type ShapeName } from "@/components/DotShape";
+import EventCard from "@/components/EventCard";
 import ScrambleText from "@/components/ScrambleText";
+import { GlyphMatrix } from "@/components/ui/glyph-matrix";
+import { InteractiveParticles } from "@/components/ui/interactive-particles";
 import { Floating } from "@/components/Wireframes";
 import RegisterForm from "@/components/RegisterForm";
 import { Marquee, Reveal, Stagger, StaggerItem, TiltCard } from "@/components/Motion";
-import { Pixel, chip, coin, keyboard, pixelFlag, shield } from "@/components/Pixel";
-import { symposium, events, generalRules, images } from "@/lib/data";
+import { Pixel, chip, coin, eye, mail, pin, shield, target } from "@/components/Pixel";
+import { symposium, events, generalRules, images, aboutContent } from "@/lib/data";
 
 const RB = ["#ffb02e", "#3ddc84", "#22b8f0", "#7b5cff", "#ff4fb8", "#ff8a3d"];
 const WRAP = "relative mx-auto w-full max-w-6xl px-5";
@@ -45,7 +48,70 @@ function Dot({ c }: { c: string }) {
 export default function Home() {
   return (
     <>
-      <Navbar />
+      {/* TOP COLLEGE HEADER + NAVBAR (frozen on scroll) */}
+      <div className="sticky top-0 z-50">
+        <div className="relative z-40 w-full overflow-hidden bg-[#0a0b0a]">
+        <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(90deg,transparent_0%,black_12%,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(90deg,transparent_0%,black_12%,black_88%,transparent_100%)]">
+          <GlyphMatrix
+            glyphs="01·•+*/\\<>="
+            cellSize={14}
+            mutationRate={0.045}
+            interval={90}
+            fadeBottom={0.45}
+            colors={RB}
+            color="#3ddc84"
+          />
+        </div>
+        <div className="relative z-[1] mx-auto flex max-w-5xl items-center justify-center gap-3 px-4 py-3 [mask-image:linear-gradient(90deg,transparent_0%,black_6%,black_94%,transparent_100%)] [-webkit-mask-image:linear-gradient(90deg,transparent_0%,black_6%,black_94%,transparent_100%)] sm:gap-6 sm:px-12 sm:py-3.5 sm:[mask-image:linear-gradient(90deg,transparent_0%,black_10%,black_90%,transparent_100%)] sm:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,black_10%,black_90%,transparent_100%)]">
+          {images.hicasLogo && (
+            <div className="shrink-0 rounded-xl bg-white p-1.5 shadow-[0_0_24px_rgba(255,255,255,0.08)] ring-1 ring-white/20">
+              <Image
+                src={images.hicasLogo}
+                alt="HICAS logo"
+                width={72}
+                height={104}
+                priority
+                className="h-11 w-auto object-contain sm:h-[68px]"
+              />
+            </div>
+          )}
+          <div className="text-center text-white">
+            <p className="text-[22px] font-extrabold leading-none tracking-tight text-white sm:text-[38px]">
+              Hindusthan
+            </p>
+            <p className="mt-0.5 text-[12.5px] font-bold leading-tight text-white/95 sm:text-[20px]">
+              College of Arts &amp; Science
+            </p>
+            <p className="mt-1 text-[9.5px] font-medium leading-tight text-white/75 sm:text-[12px]">
+              {symposium.collegeLines[0]}
+            </p>
+            <p className="text-[9.5px] font-medium leading-tight text-white/75 sm:text-[12px]">
+              {symposium.collegeLines[1]}
+            </p>
+            <p className="text-[9px] font-medium leading-tight text-white/70 sm:text-[11.5px]">
+              {symposium.collegeLines[2]}
+            </p>
+          </div>
+          {images.cyshieldLogo && (
+            <Image
+              src={images.cyshieldLogo}
+              alt="CYSHIELD logo"
+              width={72}
+              height={84}
+              priority
+              className="h-12 w-auto shrink-0 object-contain sm:h-[72px]"
+            />
+          )}
+        </div>
+        <div className="relative z-[1] px-4 pb-3 pt-1 text-center">
+          <p className="text-[13.5px] font-bold tracking-[0.04em] text-white drop-shadow-[0_1px_10px_rgba(255,255,255,0.2)] sm:text-[17px]">
+            {symposium.department}
+          </p>
+        </div>
+        </div>
+
+        <Navbar />
+      </div>
 
       <main id="top">
         <DotHero />
@@ -53,26 +119,20 @@ export default function Home() {
         <Marquee items={["Capture The Flag", "Prompting", "Think Smart", "Stay Secure", "Two Events", "One Arena"]} />
 
         {/* ABOUT */}
-        <section id="about" className="relative overflow-hidden py-20 md:py-28">
+        <section id="about" className="relative scroll-mt-44 overflow-hidden py-20 sm:scroll-mt-52 md:py-28">
           <Shapes items={[
             { shape: "shield", size: 150, pos: "left-[3%] top-20" },
             { shape: "globe", size: 140, pos: "right-[3%] top-36" },
           ]} />
           <div className={WRAP}>
-            <Heading kicker="About the symposium" grey="Player one, ready?" ink="What is CYSHIELD." />
+            <Heading kicker="About the program" grey="B.Sc. in" ink="Cyber Security." />
 
             <div className="mt-12 grid md:mt-16 items-stretch gap-6 md:grid-cols-[1.4fr_1fr]">
               <Reveal>
-                <div className="card h-full space-y-4 p-6 sm:p-10 text-[clamp(15px,1.1vw,17px)] leading-[1.65] text-[#c9c9c9] sm:p-10">
-                  <p>
-                    <span className="font-medium text-white">CYSHIELD</span> is a technical symposium organised by the{" "}
-                    <span className="font-medium text-white">{symposium.department}</span>, {symposium.college}, Coimbatore.
-                  </p>
-                  <p>
-                    It is one arena with two games. In <span className="font-medium" style={{ color: RB[1] }}>CTF</span> you hack, decode and investigate to capture the flags. In{" "}
-                    <span className="font-medium" style={{ color: RB[3] }}>Prompting</span> you use the right words to make AI do exactly what you want.
-                  </p>
-                  <p>Come with your skills, your team and your laptop. You leave with certificates, prizes and bragging rights.</p>
+                <div className="card h-full space-y-4 p-6 text-[clamp(15px,1.1vw,17px)] leading-[1.65] text-[#c9c9c9] sm:p-10">
+                  {aboutContent.paragraphs.map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
                 </div>
               </Reveal>
 
@@ -95,6 +155,33 @@ export default function Home() {
               </Stagger>
             </div>
 
+            {/* Vision & Mission */}
+            <Stagger className="mt-6 grid gap-6 md:grid-cols-2">
+              {[
+                { title: "Vision", text: aboutContent.vision, color: RB[2], icon: eye },
+                { title: "Mission", text: aboutContent.mission, color: RB[1], icon: target },
+              ].map((item) => (
+                <StaggerItem key={item.title} className="h-full">
+                  <TiltCard className="h-full">
+                    <div className="card h-full p-6 sm:p-8">
+                      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                        <div className="flex items-center gap-3">
+                          <Dot c={item.color} />
+                          <ScrambleText
+                            as="h3"
+                            text={item.title}
+                            className="text-2xl font-medium tracking-[-0.03em] text-white"
+                          />
+                        </div>
+                        <Pixel map={item.icon} size={3} />
+                      </div>
+                      <p className="mt-4 text-[15px] leading-[1.65] text-[#c9c9c9]">{item.text}</p>
+                    </div>
+                  </TiltCard>
+                </StaggerItem>
+              ))}
+            </Stagger>
+
             {/* Date / time / venue */}
             <Stagger className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
@@ -115,7 +202,7 @@ export default function Home() {
         </section>
 
         {/* EVENTS */}
-        <section id="events" className="relative overflow-hidden py-20 md:py-28">
+        <section id="events" className="relative scroll-mt-44 overflow-hidden py-20 sm:scroll-mt-52 md:py-28">
           <Shapes items={[
             { shape: "flag", size: 130, pos: "left-[4%] top-16" },
             { shape: "terminal", size: 140, pos: "right-[4%] top-14" },
@@ -129,35 +216,7 @@ export default function Home() {
                 const color = ev.id === "ctf" ? RB[1] : RB[3];
                 return (
                   <Reveal key={ev.id} delay={i * 0.15} y={60} className="h-full">
-                    <TiltCard className="h-full">
-                      <article className="card flex h-full flex-col overflow-hidden p-3">
-                        {art && (
-                          <div className="overflow-hidden rounded-[18px]">
-                            <Image src={art} alt={`${ev.title} illustration`} width={1140} height={740} className="pixelated aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105" />
-                          </div>
-                        )}
-                        <div className="flex flex-1 flex-col px-5 pb-5 pt-6">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#a3a3a3]">Game 0{i + 1}</span>
-                            <Pixel map={ev.id === "ctf" ? pixelFlag : keyboard} size={3} />
-                          </div>
-                          <ScrambleText
-                            as="h3"
-                            text={ev.id === "ctf" ? "Capture The Flag" : "Prompting"}
-                            className="mt-3 text-[clamp(28px,2.6vw,40px)] font-medium leading-none tracking-[-0.035em] text-white"
-                          />
-                          <p className="mt-2 text-[15px]" style={{ color }}>{ev.subtitle}</p>
-                          <p className="mt-4 flex-1 text-[15px] leading-[1.6] text-[#c2c2c2]">{ev.pitch}</p>
-                          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5 text-[13px]">
-                            <span className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-white/90">{ev.team}</span>
-                            <span className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-white/90">{ev.duration}</span>
-                            <a href="#rules" className="ml-auto text-[13.5px] text-white/80 underline-offset-4 hover:text-white hover:underline">
-                              Read rules →
-                            </a>
-                          </div>
-                        </div>
-                      </article>
-                    </TiltCard>
+                    <EventCard ev={ev} index={i} art={art} color={color} />
                   </Reveal>
                 );
               })}
@@ -166,7 +225,7 @@ export default function Home() {
         </section>
 
         {/* RULES */}
-        <section id="rules" className="relative overflow-hidden py-20 md:py-28">
+        <section id="rules" className="relative scroll-mt-44 overflow-hidden py-20 sm:scroll-mt-52 md:py-28">
           <Shapes items={[
             { shape: "lock", size: 130, pos: "left-[3%] top-16" },
             { shape: "hex", size: 120, pos: "right-[4%] top-24" },
@@ -177,7 +236,7 @@ export default function Home() {
             <div className="mt-12 grid md:mt-16 gap-6 lg:grid-cols-2">
               {events.map((ev, i) => (
                 <Reveal key={ev.id} delay={i * 0.12} className="h-full">
-                  <div className="card h-full p-6 sm:p-8">
+                  <div id={`rules-${ev.id}`} className="card h-full scroll-mt-24 p-6 sm:p-8">
                     <div className="flex items-center gap-3 border-b border-white/10 pb-5">
                       <Dot c={ev.id === "ctf" ? RB[1] : RB[3]} />
                       <ScrambleText
@@ -218,7 +277,7 @@ export default function Home() {
         </section>
 
         {/* REGISTER */}
-        <section id="register" className="relative overflow-hidden py-20 md:py-28">
+        <section id="register" className="relative scroll-mt-44 overflow-hidden py-20 sm:scroll-mt-52 md:py-28">
           <Shapes items={[
             { shape: "cube", size: 170, pos: "left-[6%] top-1/3" },
             { shape: "shield", size: 150, pos: "right-[6%] top-1/4" },
@@ -240,11 +299,14 @@ export default function Home() {
       </main>
 
       {/* FOOTER */}
-      <footer id="contact" className="relative overflow-hidden border-t border-white/10 pt-16 md:pt-20">
+      <footer id="contact" className="relative scroll-mt-44 overflow-hidden border-t border-white/10 pt-16 sm:scroll-mt-52 md:pt-20">
         <div className={WRAP}>
           <Stagger className="grid gap-6 sm:grid-cols-3">
             <StaggerItem className="card p-7">
-              <p className="text-[17px] font-semibold tracking-[-0.01em] text-white">CYSHIELD</p>
+              <div className="flex items-center justify-between">
+                <p className="text-[17px] font-semibold tracking-[-0.01em] text-white">CYSHIELD</p>
+                <Pixel map={shield} size={2.5} />
+              </div>
               <p className="mt-3 text-[14.5px] leading-[1.6] text-[#b5b5b5]">
                 {symposium.department}
                 <br />
@@ -252,7 +314,10 @@ export default function Home() {
               </p>
             </StaggerItem>
             <StaggerItem className="card p-7">
-              <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#8a8a8a]">Contact</p>
+              <div className="flex items-center justify-between">
+                <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#8a8a8a]">Contact</p>
+                <Pixel map={mail} size={2.5} />
+              </div>
               <p className="mt-4 text-[14.5px]">
                 <a href={`mailto:${symposium.email}`} className="text-white/85 hover:text-white">{symposium.email}</a>
               </p>
@@ -261,18 +326,21 @@ export default function Home() {
               </p>
             </StaggerItem>
             <StaggerItem className="card p-7">
-              <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#8a8a8a]">Address</p>
+              <div className="flex items-center justify-between">
+                <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#8a8a8a]">Address</p>
+                <Pixel map={pin} size={2.5} />
+              </div>
               <p className="mt-4 text-[14.5px] leading-[1.6] text-white/85">{symposium.address}</p>
             </StaggerItem>
           </Stagger>
         </div>
 
-        <div className="relative mt-16 h-64 sm:h-80">
+        <div className="relative mt-10 h-40 sm:h-48">
           <Shapes items={[
-            { shape: "globe", size: 130, pos: "left-[6%] top-10" },
-            { shape: "hex", size: 110, pos: "right-[7%] top-16" },
+            { shape: "globe", size: 120, pos: "left-[6%] top-6" },
+            { shape: "hex", size: 100, pos: "right-[7%] top-8" },
           ]} />
-          <div className="relative flex h-full flex-col items-center justify-center gap-7 px-5 text-center">
+          <div className="relative flex h-full flex-col items-center justify-center gap-6 px-5 text-center">
             <p className="text-[clamp(32px,5vw,72px)] font-medium leading-none tracking-[-0.04em] text-white">
               <ScrambleText text="Think Smart." className="text-[#7f7f7f]" /> <ScrambleText text="Stay Secure." delay={300} />
             </p>
@@ -283,7 +351,21 @@ export default function Home() {
             </span>
           </div>
         </div>
-        <p className="relative pb-8 text-center text-xs text-[#8a8a8a]">© CYSHIELD · {symposium.collegeShort}</p>
+        <div className="relative mx-auto h-28 w-full max-w-6xl px-4 sm:h-36 md:h-44">
+          <InteractiveParticles
+            text="CYSHIELD"
+            colorful
+            palette={RB}
+            allowUpload={false}
+            background="transparent"
+            maxDimension={360}
+            size={1.45}
+            randomness={1.4}
+            depth={2.6}
+            touchRadius={0.16}
+          />
+        </div>
+        <p className="relative pb-6 text-center text-xs text-[#8a8a8a]">© CYSHIELD · {symposium.collegeShort}</p>
       </footer>
     </>
   );

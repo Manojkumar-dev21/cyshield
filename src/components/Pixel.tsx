@@ -1,26 +1,40 @@
-// Tiny pixel-art renderer: each string row is a line of pixels, each char maps to a colour.
+// LED dot-matrix & pixel-art icon renderer: each string row is a line of dots.
+const RAINBOW = ["#ffb02e", "#3ddc84", "#22b8f0", "#7b5cff", "#ff4fb8", "#ff8a3d"];
+
 const palette: Record<string, string> = {
-  W: "#e9efe9", // white armour
-  S: "#b7c2bd", // light grey shade
-  G: "#6c7a75", // mid grey
-  D: "#24302c", // dark
-  K: "#07100d", // black visor
-  L: "#a6f22e", // lime
-  M: "#6f9e22", // lime shade
-  T: "#2ee6b5", // mint
-  B: "#8a5a2b", // brown pole
+  W: "#e9efe9",
+  S: "#b7c2bd",
+  G: "#6c7a75",
+  D: "#24302c",
+  K: "#07100d",
+  L: "#3ddc84",
+  M: "#22b8f0",
+  T: "#7b5cff",
+  B: "#ffb02e",
 };
+
+function rainbowAt(x: number) {
+  const p = Math.min(0.9999, Math.max(0, x)) * (RAINBOW.length - 1);
+  const i = Math.floor(p);
+  const f = p - i;
+  const a = parseInt(RAINBOW[i].slice(1), 16);
+  const b = parseInt(RAINBOW[i + 1].slice(1), 16);
+  const ch = (s: number) => Math.round(((a >> s) & 255) * (1 - f) + ((b >> s) & 255) * f);
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
 
 export function Pixel({
   map,
   size = 6,
   className = "",
   title,
+  colorfulDots = true,
 }: {
   map: string[];
   size?: number;
   className?: string;
   title?: string;
+  colorfulDots?: boolean;
 }) {
   const w = Math.max(...map.map((r) => r.length));
   const h = map.length;
@@ -29,21 +43,31 @@ export function Pixel({
       viewBox={`0 0 ${w} ${h}`}
       width={w * size}
       height={h * size}
-      className={`pixelated ${className}`}
+      className={colorfulDots ? `shrink-0 ${className}` : `pixelated ${className}`}
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
     >
       {map.flatMap((row, y) =>
-        [...row].map((c, x) =>
-          palette[c] ? <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={palette[c]} /> : null,
-        ),
+        [...row].map((c, x) => {
+          if (!palette[c]) return null;
+          if (!colorfulDots) {
+            return <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={palette[c]} />;
+          }
+          const isDark = c === "D" || c === "K";
+          const isMid = c === "M" || c === "S" || c === "G";
+          const fill = isDark
+            ? "rgba(255,255,255,0.16)"
+            : rainbowAt((x / Math.max(1, w)) * 0.72 + (y / Math.max(1, h)) * 0.28);
+          const r = isDark ? 0.24 : isMid ? 0.34 : 0.42;
+          return <circle key={`${x}-${y}`} cx={x + 0.5} cy={y + 0.5} r={r} fill={fill} />;
+        }),
       )}
     </svg>
   );
 }
 
-/* ---------- Sprites (original pixel art) ---------- */
+/* ---------- Sprites & Icons ---------- */
 
 export const robot = [
   "...........L........",
@@ -138,15 +162,56 @@ export const chip = [
   ".T.T.T.T.",
 ];
 
+export const eye = [
+  "...LLLLL...",
+  ".LLDDDDDLL.",
+  "LLDDLLLDDLL",
+  "LDLLLKLLLDL",
+  "LLDDLLLDDLL",
+  ".LLDDDDDLL.",
+  "...LLLLL...",
+];
+
+export const target = [
+  "...LLLLL...",
+  ".LLDDDDDLL.",
+  "LLDDMMMDDLL",
+  "LDMDLKLMDML",
+  "LLDDMMMDDLL",
+  ".LLDDDDDLL.",
+  "...LLLLL...",
+];
+
+export const mail = [
+  "LLLLLLLLLLL",
+  "LLDDDDDDDLL",
+  "LDLDDDDDLDL",
+  "LDDLDDDLDDL",
+  "LDDDLKLDDDL",
+  "LDDDDDDDDDL",
+  "LLLLLLLLLLL",
+];
+
+export const pin = [
+  "..LLLLL..",
+  ".LLDDDLL.",
+  "LLDDKDDLL",
+  "LLDDDDDLL",
+  ".LLDDDLL.",
+  "..LLLLL..",
+  "...LLL...",
+  "....L....",
+];
+
 /** The mascot holding a waving flag. */
 export function Mascot({ size = 10, className = "" }: { size?: number; className?: string }) {
   return (
     <div className={`relative inline-block ${className}`} style={{ width: 30 * size, height: 26 * size }}>
       <div className="wave absolute" style={{ left: 17 * size, top: 0 }}>
-        <Pixel map={flag} size={size} />
+        <Pixel map={flag} size={size} colorfulDots={false} />
       </div>
       <div className="absolute" style={{ left: 0, top: 5 * size }}>
-        <Pixel map={robot} size={size} title="CYSHIELD pixel robot mascot" />
+        <Pixel map={robot} size={size} title="CYSHIELD pixel robot mascot" colorfulDots={false} />
       </div>
     </div>
   );

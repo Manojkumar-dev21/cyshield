@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -38,7 +38,43 @@ export default function RegisterForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+
+      const directUrl = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL?.trim();
+      if ((res.status === 404 || res.status === 405) && directUrl) {
+        const directRes = await fetch(directUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            ...payload,
+            event: payload.event === "Prompting-Duo" ? "Prompting (Team of 2)" : payload.event,
+          }),
+          redirect: "follow",
+        });
+        const directText = await directRes.text();
+        let directData: { ok?: boolean; id?: string; error?: string } = {};
+        try {
+          directData = JSON.parse(directText) as { ok?: boolean; id?: string; error?: string };
+        } catch {
+          throw new Error("Could not reach the registration server. Try again.");
+        }
+        if (!directData.ok) throw new Error(directData.error || "Registration failed");
+        setStatus({ type: "success", message: directData.id });
+        form.reset();
+        setEvent("CTF");
+        return;
+      }
+
+      const raw = await res.text();
+      let data: { id?: string; error?: string } = {};
+      try {
+        data = JSON.parse(raw) as { id?: string; error?: string };
+      } catch {
+        throw new Error(
+          res.status === 404 || res.status === 405
+            ? "API routes require a Next.js server (or set NEXT_PUBLIC_GOOGLE_SCRIPT_URL for static hosting)."
+            : "Registration server returned an invalid response. Please try again.",
+        );
+      }
       if (!res.ok) throw new Error(data.error || "Registration failed");
       setStatus({ type: "success", message: data.id });
       form.reset();

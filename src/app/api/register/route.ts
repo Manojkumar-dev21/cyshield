@@ -9,9 +9,13 @@ const EVENTS: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
-  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+  const rawUrl = process.env.GOOGLE_SCRIPT_URL ?? process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL ?? "";
+  const scriptUrl = rawUrl.trim().replace(/^["']|["']$/g, "");
   if (!scriptUrl) {
-    return Response.json({ error: "Registration is not configured yet. Please try again later." }, { status: 503 });
+    return Response.json(
+      { error: "Registration server is not configured on this host (missing GOOGLE_SCRIPT_URL)." },
+      { status: 503 },
+    );
   }
 
   let body: Record<string, unknown>;
@@ -49,8 +53,18 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(data),
       redirect: "follow",
+      cache: "no-store",
     });
-    const result = await res.json();
+    const text = await res.text();
+    let result: { ok?: boolean; id?: string; error?: string };
+    try {
+      result = JSON.parse(text) as { ok?: boolean; id?: string; error?: string };
+    } catch {
+      return Response.json(
+        { error: "Registration sheet endpoint returned an invalid response. Check Apps Script deployment access (Anyone)." },
+        { status: 502 },
+      );
+    }
     if (!result.ok) {
       return Response.json({ error: result.error || "Could not save registration." }, { status: 409 });
     }

@@ -41,7 +41,7 @@ export const studentCoordinators: Coordinator[] = [
 
 export const aboutContent = {
   paragraphs: [
-    "Our Bachelor of Science in Cyber Security equips you with the essential skills to safeguard businesses and organizations against cyber threats in today’s data-centric landscape. You'll develop a security-oriented mindset, learn to assess system vulnerabilities, apply security measures effectively, and solve computing challenges.",
+    "Our Department of Computer Science with Cyber Security equips you with the essential skills to safeguard businesses and organizations against cyber threats in today’s data-centric landscape. You'll develop a security-oriented mindset, learn to assess system vulnerabilities, apply security measures effectively, and solve computing challenges.",
     "Moreover, you'll enhance your communication skills to collaborate with peers and clients. Our program also provides a comprehensive understanding of legal and ethical principles crucial for making sound decisions in computing. The course in our curriculum is designed to help students achieve specific learning objectives to acquire the up-to-date technical knowledge and develop the skills needed for a successful start to careers in the computing industry.",
   ],
   vision:

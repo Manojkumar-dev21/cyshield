@@ -151,7 +151,7 @@ export default function Home() {
             { shape: "globe", size: 140, pos: "right-[3%] top-36" },
           ]} />
           <div className={WRAP}>
-            <Heading kicker="About the program" grey="B.Sc. in" ink="Cyber Security." />
+            <Heading kicker="About the department" grey="Department of CS" ink="With Cyber Security." />
 
             <div className="mt-12 grid md:mt-16 items-stretch gap-6 md:grid-cols-[1.4fr_1fr]">
               <Reveal>

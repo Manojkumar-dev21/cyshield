@@ -25,7 +25,19 @@ save it in `public/images/` with the file name below, then set the path in `src/
 > a speech bubble with a blinking cursor, a friendly pixel AI brain/chip glowing above, sparkles. Retro 16-bit game style,
 > crisp pixels, palette of dark teal, lime green (#A6F22E), mint (#2EE6B5) and white. Transparent background, wide 16:9, no text.
 
-## 4. Logos
+## 4. Poster Design art → `public/images/poster-design.png` → `images.posterDesign = "/images/poster-design.png"`
+
+> Pixel art illustration for a "Poster Design" contest: the same small white robot hacker sitting at a dark teal desk designing
+> a cyber shield poster on a glowing mint-and-lime graphics monitor with a stylus, floating color palette, pen nib tool, and sparkles.
+> Retro 16-bit game style, crisp pixels, palette of dark teal (#06130F), lime green (#A6F22E), mint (#2EE6B5) and white. Transparent background, wide 16:9, no text.
+
+## 5. Forensic art → `public/images/forensic.png` → `images.forensic = "/images/forensic.png"`
+
+> Pixel art illustration for a "Digital Forensics" contest: the same small white robot hacker sitting at a dark teal desk inspecting
+> a forensic waveform monitor and server tower with a glowing mint magnifying glass, floating evidence folder, padlock, and binary digits.
+> Retro 16-bit game style, crisp pixels, palette of dark teal (#06130F), lime green (#A6F22E), mint (#2EE6B5) and white. Transparent background, wide 16:9, no text.
+
+## 6. Logos
 - `public/images/hicas-logo.png` → `images.hicasLogo` (use the official college logo file, not AI-generated)
 - `public/images/cyshield-logo.png` → `images.cyshieldLogo` (the event logo, if you have one)
 

@@ -283,7 +283,12 @@ export default function DotHero() {
           transition={{ duration: 0.8, delay: 0.5 }}
           className="cta relative mt-[clamp(34px,3.6vw,52px)] inline-block"
         >
-          <a href="#register" className="relative z-[1] inline-block rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#0a0b0a] transition-transform duration-300">
+          <a
+            href={symposium.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-[1] inline-block rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#0a0b0a] transition-transform duration-300"
+          >
             Register now
           </a>
         </motion.div>

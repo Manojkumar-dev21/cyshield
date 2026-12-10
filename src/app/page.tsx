@@ -7,10 +7,9 @@ import ScrambleText from "@/components/ScrambleText";
 import { GlyphMatrix } from "@/components/ui/glyph-matrix";
 import { InteractiveParticles } from "@/components/ui/interactive-particles";
 import { Floating } from "@/components/Wireframes";
-import RegisterForm from "@/components/RegisterForm";
 import { Marquee, Reveal, Stagger, StaggerItem, TiltCard } from "@/components/Motion";
-import { Pixel, chip, coin, eye, mail, pin, shield, target } from "@/components/Pixel";
-import { symposium, events, generalRules, images, aboutContent } from "@/lib/data";
+import { Pixel, chip, coin, eye, mail, pin, shield, target, users } from "@/components/Pixel";
+import { symposium, events, generalRules, images, aboutContent, eventCoordinators, studentCoordinators } from "@/lib/data";
 
 const RB = ["#ffb02e", "#3ddc84", "#22b8f0", "#7b5cff", "#ff4fb8", "#ff8a3d"];
 const WRAP = "relative mx-auto w-full max-w-6xl px-5";
@@ -43,6 +42,21 @@ function Shapes({ items }: { items: { shape: ShapeName; size: number; pos: strin
 
 function Dot({ c }: { c: string }) {
   return <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: c, boxShadow: `0 0 12px ${c}` }} />;
+}
+
+function CoordinatorList({ items, className = "" }: { items: { name: string; phone: string }[]; className?: string }) {
+  return (
+    <ul className={`space-y-2.5 text-[13.5px] ${className}`}>
+      {items.map((c) => (
+        <li key={c.phone} className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+          <span className="text-white/90">{c.name}</span>
+          <a href={`tel:+91${c.phone}`} className="tabular-nums text-[#b5b5b5] transition-colors hover:text-white">
+            {c.phone}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function Home() {
@@ -287,12 +301,35 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-2xl px-5">
             <Heading kicker="Insert coin" grey="Join the arena." ink="Register now." />
             <Reveal delay={0.1}>
-              <p className="mx-auto mt-5 max-w-[380px] text-center text-[15px] leading-[1.5] text-[#b5b5b5]">
-                Pick your game, fill in your details, and you&apos;re in.
+              <p className="mx-auto mt-5 max-w-[420px] text-center text-[15px] leading-[1.5] text-[#b5b5b5]">
+                Fill out the official Google Form to register your team for CTF or Prompting.
               </p>
             </Reveal>
-            <Reveal delay={0.2} className="mt-12">
-              <RegisterForm />
+            <Reveal delay={0.2} className="mt-10">
+              <div className="card p-7 text-center sm:p-10">
+                <div className="flex flex-wrap items-center justify-center gap-2 text-[13px]">
+                  <span className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-white/90">CTF · Team of 2–3</span>
+                  <span className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-white/90">Prompting · Team of 2</span>
+                  <span className="rounded-full border border-[#3ddc84]/35 bg-[#3ddc84]/10 px-3.5 py-1.5 font-medium text-[#3ddc84]">
+                    Rs. 200 per team
+                  </span>
+                </div>
+                <p className="mt-5 text-[14.5px] leading-[1.6] text-[#c4c4c4]">
+                  Complete the registration form and upload your payment screenshot to confirm your team&apos;s slot.
+                </p>
+                <div className="mt-7">
+                  <span className="glow relative inline-block">
+                    <a
+                      href={symposium.registerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative z-[1] inline-block rounded-full bg-white px-8 py-3.5 text-[14.5px] font-medium text-[#0a0b0a] transition-transform duration-300 hover:-translate-y-px"
+                    >
+                      Register on Google Form
+                    </a>
+                  </span>
+                </div>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -301,36 +338,46 @@ export default function Home() {
       {/* FOOTER */}
       <footer id="contact" className="relative scroll-mt-44 overflow-hidden border-t border-white/10 pt-16 sm:scroll-mt-52 md:pt-20">
         <div className={WRAP}>
-          <Stagger className="grid gap-6 sm:grid-cols-3">
-            <StaggerItem className="card p-7">
-              <div className="flex items-center justify-between">
+          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <StaggerItem className="card p-6">
+              <div className="flex items-center justify-between gap-2">
                 <p className="text-[17px] font-semibold tracking-[-0.01em] text-white">CYSHIELD</p>
                 <Pixel map={shield} size={2.5} />
               </div>
-              <p className="mt-3 text-[14.5px] leading-[1.6] text-[#b5b5b5]">
+              <p className="mt-3 text-[14px] leading-[1.6] text-[#b5b5b5]">
                 {symposium.department}
                 <br />
                 {symposium.college}
               </p>
+              <div className="mt-4 border-t border-white/10 pt-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8a8a8a]">HOD · {symposium.hodRole}</p>
+                <p className="mt-1 text-[14px] font-medium text-white/90">{symposium.hod}</p>
+              </div>
             </StaggerItem>
-            <StaggerItem className="card p-7">
-              <div className="flex items-center justify-between">
+            <StaggerItem className="card p-6">
+              <div className="flex items-center justify-between gap-2">
                 <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#8a8a8a]">Contact</p>
                 <Pixel map={mail} size={2.5} />
               </div>
-              <p className="mt-4 text-[14.5px]">
-                <a href={`mailto:${symposium.email}`} className="text-white/85 hover:text-white">{symposium.email}</a>
-              </p>
-              <p className="mt-1 text-[14.5px]">
-                <a href={`tel:${symposium.phone.replace(/\s/g, "")}`} className="text-white/85 hover:text-white">{symposium.phone}</a>
+              <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#8a8a8a]">Event Coordinators</p>
+              <CoordinatorList items={eventCoordinators} className="mt-2" />
+              <p className="mt-4 border-t border-white/10 pt-3 text-[13.5px]">
+                <a href={`mailto:${symposium.email}`} className="break-all text-white/75 transition-colors hover:text-white">{symposium.email}</a>
               </p>
             </StaggerItem>
-            <StaggerItem className="card p-7">
-              <div className="flex items-center justify-between">
+            <StaggerItem className="card p-6">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#8a8a8a]">Student Coordinators</p>
+                <Pixel map={users} size={2.5} />
+              </div>
+              <CoordinatorList items={studentCoordinators} className="mt-4" />
+            </StaggerItem>
+            <StaggerItem className="card p-6">
+              <div className="flex items-center justify-between gap-2">
                 <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#8a8a8a]">Address</p>
                 <Pixel map={pin} size={2.5} />
               </div>
-              <p className="mt-4 text-[14.5px] leading-[1.6] text-white/85">{symposium.address}</p>
+              <p className="mt-4 text-[14px] leading-[1.6] text-white/85">{symposium.address}</p>
             </StaggerItem>
           </Stagger>
         </div>
@@ -345,7 +392,12 @@ export default function Home() {
               <ScrambleText text="Think Smart." className="text-[#7f7f7f]" /> <ScrambleText text="Stay Secure." delay={300} />
             </p>
             <span className="glow relative inline-block">
-              <a href="#register" className="relative z-[1] inline-block rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#0a0b0a] transition-transform duration-300 hover:-translate-y-px">
+              <a
+                href={symposium.registerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-[1] inline-block rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#0a0b0a] transition-transform duration-300 hover:-translate-y-px"
+              >
                 Register now
               </a>
             </span>

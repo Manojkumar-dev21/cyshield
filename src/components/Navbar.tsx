@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { images } from "@/lib/data";
+import { images, symposium } from "@/lib/data";
 
 const links = [
   { href: "#about", label: "About", color: "#ffb02e" },
@@ -117,7 +117,12 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-3 justify-self-end">
-          <a href="#register" className="rounded-full bg-white px-[21px] py-2.5 text-[13.5px] font-medium text-[#0a0b0a] transition-transform duration-[250ms] hover:-translate-y-px">
+          <a
+            href={symposium.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-white px-[21px] py-2.5 text-[13.5px] font-medium text-[#0a0b0a] transition-transform duration-[250ms] hover:-translate-y-px"
+          >
             Register
           </a>
           <button className="grid h-10 w-10 place-items-center rounded-full border border-white/15 md:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>

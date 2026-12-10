@@ -23,4 +23,8 @@
 2. Add `GOOGLE_SCRIPT_URL` with your `/exec` Web app URL (for static-only hosting where `/api/register` does not run, add `NEXT_PUBLIC_GOOGLE_SCRIPT_URL` instead).
 3. Redeploy the project so the environment variable takes effect.
 
-If you edit `google-apps-script.js` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+If you edit `google-apps-script.js` later:
+1. Paste the updated code into **Extensions → Apps Script** and click **Save**.
+2. Select `authorizeAndTestEmail` in the top toolbar and click **Run** once. When Google asks to **Review permissions**, choose your Google account → **Advanced → Go to ... (unsafe) → Allow** to grant Google Drive (`DriveApp`) and email (`MailApp`) permissions (this also creates the `CYSHIELD Payment Screenshots` folder in your Drive and sends a test Team ID pass to your inbox).
+3. Click **Deploy → Manage deployments → Edit → New version → Deploy**. (If the `/exec` URL still reports permission errors, click **Deploy → New deployment → Web app** (`Execute as: Me`, `Who has access: Anyone`) and paste the new `/exec` URL into `GOOGLE_SCRIPT_URL` in `.env.local` and restart `npm run dev`.)
+4. Open your `/exec` URL in a browser and confirm it shows `"emailReady": true` and `"driveReady": true`. Emails are sent with the sender name **CYSHIELD**, and payment screenshots are stored in Drive and rendered directly in the Google Sheet (`=IMAGE(...)` + Drive link).

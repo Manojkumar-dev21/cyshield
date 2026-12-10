@@ -203,6 +203,17 @@ export const pin = [
   "....L....",
 ];
 
+export const users = [
+  "..LLL..LL..",
+  ".LDDDL.DDL.",
+  ".LDDDL.DDL.",
+  "..LLL..LL..",
+  ".LLLLLLLLL.",
+  "LDDDDLDDDDL",
+  "LDDDDLDDDDL",
+  "LLLLLLLLLLL",
+];
+
 /** The mascot holding a waving flag. */
 export function Mascot({ size = 10, className = "" }: { size?: number; className?: string }) {
   return (

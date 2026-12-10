@@ -155,7 +155,9 @@ export default function Hero() {
             >
               <motion.a
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                href="#register"
+                href={symposium.registerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="cut bg-lime px-8 py-3.5 font-display text-lg font-black uppercase italic text-bg shadow-[0_0_30px_rgba(166,242,46,0.35)]"
               >
                 Register ▸

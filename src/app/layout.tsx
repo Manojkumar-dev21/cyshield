@@ -16,7 +16,7 @@ const pixel = Press_Start_2P({ variable: "--font-pixel", subsets: ["latin"], wei
 
 export const metadata: Metadata = {
   title: `${symposium.name} | ${symposium.kind} – ${symposium.collegeShort}`,
-  description: `${symposium.name}: CTF and Prompting. ${symposium.kind} by the ${symposium.department}, ${symposium.college}.`,
+  description: `${symposium.name}: CTF, Prompting, Poster Design, and Forensic. ${symposium.kind} by the ${symposium.department}, ${symposium.college}.`,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

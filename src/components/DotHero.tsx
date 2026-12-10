@@ -275,7 +275,7 @@ export default function DotHero() {
           transition={{ duration: 0.9, delay: 0.35 }}
           className="mx-auto mt-5 max-w-[380px] text-[clamp(13.5px,1.05vw,16px)] leading-[1.5] text-[#b5b5b5]"
         >
-          Two events. One arena. Capture The Flag and Prompting at {symposium.college}.
+          Four events. One arena. CTF, Prompting, Poster Design &amp; Forensic at {symposium.college}.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 10 }}

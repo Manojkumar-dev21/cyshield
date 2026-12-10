@@ -53,17 +53,30 @@ export const aboutContent = {
 // Images generated in Gemini (see GEMINI_IMAGE_PROMPTS.md).
 // Save the PNG into /public/images/ and set the path here, e.g. "/images/mascot.png".
 // While a value is null, the built-in pixel art is shown instead.
-export const images: { mascot: string | null; ctf: string | null; prompting: string | null; hicasLogo: string | null; cyshieldLogo: string | null } = {
+export const images: {
+  mascot: string | null;
+  ctf: string | null;
+  prompting: string | null;
+  posterDesign: string | null;
+  forensic: string | null;
+  hicasLogo: string | null;
+  cyshieldLogo: string | null;
+} = {
   mascot: "/images/mascot.png",
   ctf: "/images/ctf.png",
   prompting: "/images/prompting.png",
+  posterDesign: null,
+  forensic: null,
   hicasLogo: "/images/hicas-logo.png",
   cyshieldLogo: "/images/cyshield-logo.png",
 };
 
+export type EventId = "ctf" | "prompting" | "poster-design" | "forensic";
+
 export type EventInfo = {
-  id: "ctf" | "prompting";
+  id: EventId;
   title: string;
+  displayTitle: string;
   subtitle: string;
   pitch: string;
   team: string;
@@ -75,13 +88,14 @@ export const events: EventInfo[] = [
   {
     id: "ctf",
     title: "CTF",
+    displayTitle: "Capture The Flag",
     subtitle: "Capture The Flag",
     pitch:
       "Break into puzzles across web, cryptography, forensics, OSINT and reverse engineering. Every solved challenge gives you a flag. The team with the most points takes the win.",
-    team: "Team of 2 – 3",
+    team: "Team of 3",
     duration: "2 hours",
     rules: [
-      "Teams of 2 to 3 members. A participant can be in only one team.",
+      "Teams of 3 members. A participant can be in only one team per event.",
       "Flags follow the format CYSHIELD{...} and must be submitted on the event platform.",
       "Points are based on challenge difficulty. Ties are broken by the earliest final submission.",
       "Attacking the scoring platform, the network or other teams leads to immediate disqualification.",
@@ -94,13 +108,14 @@ export const events: EventInfo[] = [
   {
     id: "prompting",
     title: "PROMPTING",
+    displayTitle: "Prompting",
     subtitle: "Craft prompts. Solve challenges.",
     pitch:
       "Talk your way to the answer. Write prompts that make AI models produce exact outputs, generate target images and bypass guarded bots in a series of timed rounds.",
     team: "Team of 2",
     duration: "1.5 hours",
     rules: [
-      "Teams of exactly 2 members. Solo registrations are not accepted.",
+      "Teams of 2 members. Solo registrations are not accepted.",
       "Only the AI tools provided or approved by the organisers may be used.",
       "Each round has a fixed time limit. Late submissions are not scored.",
       "Prompts must be written by the participants; pre-written prompt libraries are not allowed.",
@@ -110,12 +125,52 @@ export const events: EventInfo[] = [
       "The judges' decision is final.",
     ],
   },
+  {
+    id: "poster-design",
+    title: "POSTER DESIGN",
+    displayTitle: "Poster Design",
+    subtitle: "Design with impact. Defend visually.",
+    pitch:
+      "Create original, high-impact cybersecurity awareness posters around a live theme. Combine layout, typography, and clear security storytelling to win.",
+    team: "Team of 2",
+    duration: "1.5 hours",
+    rules: [
+      "Teams of 2 members. Solo registrations are not accepted.",
+      "The poster theme will be announced on the spot at the start of the event.",
+      "Design tools such as Canva, Photoshop, Illustrator or Figma may be used; pre-made templates are not allowed.",
+      "Final posters must be exported in high-resolution PNG or PDF before time ends.",
+      "Plagiarism or reusing stock templates leads to immediate disqualification.",
+      "Bring your own laptop with your design tools ready.",
+      "Judging considers originality, visual clarity and relevance to the theme.",
+      "The judges' decision is final.",
+    ],
+  },
+  {
+    id: "forensic",
+    title: "FORENSIC",
+    displayTitle: "Forensic",
+    subtitle: "Investigate clues. Trace the breach.",
+    pitch:
+      "Step into incident response. Examine logs, network captures, memory dumps and hidden file artifacts to reconstruct the attack timeline and uncover the evidence.",
+    team: "Team of 3",
+    duration: "2 hours",
+    rules: [
+      "Teams of 3 members. A participant can be in only one team per event.",
+      "Case files and evidence artifacts will be provided at the start of the round.",
+      "Document your findings clearly and submit verified answers within the time limit.",
+      "Sharing clues, evidence or answers between teams is not allowed.",
+      "Bring your own laptop with analysis tools (e.g. Wireshark, Autopsy, Python or Linux utilities).",
+      "Tampering with event systems or other teams leads to immediate disqualification.",
+      "Ties are broken by the earliest accurate submission.",
+      "The judges' decision is final.",
+    ],
+  },
 ];
 
 export const generalRules = [
   "Open to all UG and PG students. A valid college ID card is mandatory.",
   "Participants must report at the venue 30 minutes before the event starts.",
-  "A participant may register for both events if timings permit.",
+  "A participant may register for multiple events if timings permit.",
   "On-spot registration is subject to availability.",
   "Certificates will be given to all participants; winners receive prizes.",
   "Organisers reserve the right to change rules or schedule if required.",

@@ -145,7 +145,7 @@ export default function Hero() {
               transition={{ delay: 1.9, duration: 0.8 }}
               className="mt-5 font-semibold italic tracking-[0.3em] text-slate-200"
             >
-              Two events. One arena.
+              Four events. One arena.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

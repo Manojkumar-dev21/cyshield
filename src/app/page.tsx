@@ -9,9 +9,21 @@ import { InteractiveParticles } from "@/components/ui/interactive-particles";
 import { Floating } from "@/components/Wireframes";
 import { Marquee, Reveal, Stagger, StaggerItem, TiltCard } from "@/components/Motion";
 import { Pixel, chip, coin, eye, mail, pin, shield, target, users } from "@/components/Pixel";
-import { symposium, events, generalRules, images, aboutContent, eventCoordinators, studentCoordinators } from "@/lib/data";
+import { symposium, events, generalRules, images, aboutContent, eventCoordinators, studentCoordinators, type EventId } from "@/lib/data";
 
 const RB = ["#ffb02e", "#3ddc84", "#22b8f0", "#7b5cff", "#ff4fb8", "#ff8a3d"];
+const EVENT_COLOR: Record<EventId, string> = {
+  ctf: RB[1],
+  prompting: RB[3],
+  "poster-design": RB[4],
+  forensic: RB[2],
+};
+const EVENT_ART: Record<EventId, string | null> = {
+  ctf: images.ctf,
+  prompting: images.prompting,
+  "poster-design": images.posterDesign,
+  forensic: images.forensic,
+};
 const WRAP = "relative mx-auto w-full max-w-6xl px-5";
 
 /** Section heading in the hero's style: small caps kicker, grey line + white line. */
@@ -130,7 +142,7 @@ export default function Home() {
       <main id="top">
         <DotHero />
 
-        <Marquee items={["Capture The Flag", "Prompting", "Think Smart", "Stay Secure", "Two Events", "One Arena"]} />
+        <Marquee items={["Capture The Flag", "Prompting", "Poster Design", "Forensic", "Think Smart", "Stay Secure", "Four Events", "One Arena"]} />
 
         {/* ABOUT */}
         <section id="about" className="relative scroll-mt-44 overflow-hidden py-20 sm:scroll-mt-52 md:py-28">
@@ -223,17 +235,13 @@ export default function Home() {
             { shape: "chip", size: 110, pos: "right-[46%] bottom-6" },
           ]} />
           <div className={WRAP}>
-            <Heading kicker="Select your game" grey="Two events." ink="One arena." />
+            <Heading kicker="Select your game" grey="Four events." ink="One arena." />
             <div className="mt-12 grid md:mt-16 gap-6 md:grid-cols-2">
-              {events.map((ev, i) => {
-                const art = ev.id === "ctf" ? images.ctf : images.prompting;
-                const color = ev.id === "ctf" ? RB[1] : RB[3];
-                return (
-                  <Reveal key={ev.id} delay={i * 0.15} y={60} className="h-full">
-                    <EventCard ev={ev} index={i} art={art} color={color} />
-                  </Reveal>
-                );
-              })}
+              {events.map((ev, i) => (
+                <Reveal key={ev.id} delay={i * 0.12} y={60} className="h-full">
+                  <EventCard ev={ev} index={i} art={EVENT_ART[ev.id]} color={EVENT_COLOR[ev.id]} />
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
@@ -252,10 +260,10 @@ export default function Home() {
                 <Reveal key={ev.id} delay={i * 0.12} className="h-full">
                   <div id={`rules-${ev.id}`} className="card h-full scroll-mt-24 p-6 sm:p-8">
                     <div className="flex items-center gap-3 border-b border-white/10 pb-5">
-                      <Dot c={ev.id === "ctf" ? RB[1] : RB[3]} />
+                      <Dot c={EVENT_COLOR[ev.id]} />
                       <ScrambleText
                         as="h3"
-                        text={ev.id === "ctf" ? "Capture The Flag" : "Prompting"}
+                        text={ev.displayTitle}
                         className="text-2xl font-medium tracking-[-0.03em] text-white"
                       />
                     </div>
@@ -301,15 +309,18 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-2xl px-5">
             <Heading kicker="Insert coin" grey="Join the arena." ink="Register now." />
             <Reveal delay={0.1}>
-              <p className="mx-auto mt-5 max-w-[420px] text-center text-[15px] leading-[1.5] text-[#b5b5b5]">
-                Fill out the official Google Form to register your team for CTF or Prompting.
+              <p className="mx-auto mt-5 max-w-[440px] text-center text-[15px] leading-[1.5] text-[#b5b5b5]">
+                Fill out the official Google Form to register your team for CTF, Prompting, Poster Design, or Forensic.
               </p>
             </Reveal>
             <Reveal delay={0.2} className="mt-10">
               <div className="card p-7 text-center sm:p-10">
                 <div className="flex flex-wrap items-center justify-center gap-2 text-[13px]">
-                  <span className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-white/90">CTF · Team of 2–3</span>
-                  <span className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-white/90">Prompting · Team of 2</span>
+                  {events.map((ev) => (
+                    <span key={ev.id} className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-white/90">
+                      {ev.displayTitle} · {ev.team}
+                    </span>
+                  ))}
                   <span className="rounded-full border border-[#3ddc84]/35 bg-[#3ddc84]/10 px-3.5 py-1.5 font-medium text-[#3ddc84]">
                     Rs. 200 per team
                   </span>

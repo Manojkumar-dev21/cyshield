@@ -3,10 +3,17 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import type { EventInfo } from "@/lib/data";
+import type { EventId, EventInfo } from "@/lib/data";
 import { TiltCard, ease } from "./Motion";
-import { Pixel, keyboard, pixelFlag } from "./Pixel";
+import { Pixel, eye, keyboard, pixelFlag, target } from "./Pixel";
 import ScrambleText from "./ScrambleText";
+
+const EVENT_ICON: Record<EventId, string[]> = {
+  ctf: pixelFlag,
+  prompting: keyboard,
+  "poster-design": eye,
+  forensic: target,
+};
 
 export default function EventCard({
   ev,
@@ -22,7 +29,8 @@ export default function EventCard({
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const showRules = hovered || pinned;
-  const displayTitle = ev.id === "ctf" ? "Capture The Flag" : "Prompting";
+  const displayTitle = ev.displayTitle;
+  const iconMap = EVENT_ICON[ev.id];
 
   return (
     <TiltCard className="h-full">
@@ -37,7 +45,7 @@ export default function EventCard({
         className="card relative flex h-full flex-col overflow-hidden p-3"
       >
         <div className="relative flex flex-1 flex-col">
-          {art && (
+          {art ? (
             <div className="overflow-hidden rounded-[18px]">
               <Image
                 src={art}
@@ -47,6 +55,14 @@ export default function EventCard({
                 className="pixelated aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
+          ) : (
+            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-[#0d100f]">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-35"
+                style={{ background: `radial-gradient(circle at 50% 50%, ${color}, transparent 70%)` }}
+              />
+              <Pixel map={iconMap} size={11} />
+            </div>
           )}
 
           <div className="flex flex-1 flex-col px-5 pt-6">
@@ -54,7 +70,7 @@ export default function EventCard({
               <span className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#a3a3a3]">
                 Game 0{index + 1}
               </span>
-              <Pixel map={ev.id === "ctf" ? pixelFlag : keyboard} size={3} />
+              <Pixel map={iconMap} size={3} />
             </div>
             <ScrambleText
               as="h3"

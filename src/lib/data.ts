@@ -65,8 +65,8 @@ export const images: {
   mascot: "/images/mascot.png",
   ctf: "/images/ctf.png",
   prompting: "/images/prompting.png",
-  posterDesign: null,
-  forensic: null,
+  posterDesign: "/images/poster-design.png",
+  forensic: "/images/forensic.png",
   hicasLogo: "/images/hicas-logo.png",
   cyshieldLogo: "/images/cyshield-logo.png",
 };

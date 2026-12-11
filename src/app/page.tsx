@@ -215,11 +215,11 @@ export default function Home() {
                 ["Time", symposium.time],
                 ["Venue", symposium.venue],
               ].map(([k, v], i) => (
-                <StaggerItem key={k}>
-                  <div className="card flex items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6 sm:py-5">
+                <StaggerItem key={k} className="h-full">
+                  <div className="card flex h-full items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6 sm:py-5">
                     <Dot c={RB[i * 2]} />
-                    <span className="text-[14px] text-[#a3a3a3]">{k}</span>
-                    <span className="ml-auto text-xl font-medium tracking-[-0.02em] text-white">{v}</span>
+                    <span className="shrink-0 text-[14px] text-[#a3a3a3]">{k}</span>
+                    <span className="ml-auto text-right text-[15.5px] font-medium leading-snug tracking-[-0.015em] text-white sm:text-[17px]">{v}</span>
                   </div>
                 </StaggerItem>
               ))}
@@ -322,7 +322,10 @@ export default function Home() {
                     </span>
                   ))}
                   <span className="rounded-full border border-[#3ddc84]/35 bg-[#3ddc84]/10 px-3.5 py-1.5 font-medium text-[#3ddc84]">
-                    Rs. 200 per team
+                    Entry Fee ₹200 per team
+                  </span>
+                  <span className="rounded-full border border-[#ffb02e]/35 bg-[#ffb02e]/10 px-3.5 py-1.5 font-medium text-[#ffb02e]">
+                    Attractive Cash Prize
                   </span>
                 </div>
                 <p className="mt-5 text-[14.5px] leading-[1.6] text-[#c4c4c4]">

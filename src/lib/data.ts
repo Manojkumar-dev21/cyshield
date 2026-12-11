@@ -11,14 +11,14 @@ export const symposium = {
     "Affiliated to Bharathiar University",
     "Accredited by NAAC | An ISO Certified Institution",
   ],
-  date: "TBA",
-  time: "TBA",
-  venue: "TBA",
-  address: "Hindusthan Gardens, Behind Nava India, Avinashi Road, Coimbatore – 641028",
+  date: "Tuesday, 22 December 2026",
+  time: "9 AM – 4 PM",
+  venue: "Bharathiar Hall",
+  address: "Bharathiar Hall, Avinashi Road, Behind Nava India, Udayampalayam, Coimbatore – 641028",
   tagline: "Think Smart. Stay Secure.",
   registerUrl: "https://forms.gle/84EuT58efXSecLmn9",
   hod: "Dr. Marynal S. Eastaff",
-  hodRole: "Head/CYS",
+  hodRole: "Head · CS with Cyber Security",
   email: "cyshield@example.com", // TODO: real contact
   phone: "+91 00000 00000", // TODO: real contact
 };
@@ -29,13 +29,13 @@ export type Coordinator = {
 };
 
 export const eventCoordinators: Coordinator[] = [
-  { name: "Jowana", phone: "9514212588" },
-  { name: "Sreevidhiya", phone: "9342592332" },
+  { name: "Mrs. S. Jowana Dhirshal", phone: "9514212588" },
+  { name: "Mrs. S. Sreevidhyaa", phone: "9342592332" },
 ];
 
 export const studentCoordinators: Coordinator[] = [
   { name: "Dharan E", phone: "8056080873" },
-  { name: "Rishidharan A.", phone: "9360939909" },
+  { name: "Rishidharan S.", phone: "9360939909" },
   { name: "Venus Vignesh S.", phone: "9360612917" },
 ];
 
